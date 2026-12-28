@@ -865,9 +865,9 @@ SIG_VALTYPE_ 700 DoubleSignal 2 ;
       (signal_name (dbc_identifier))
       (signal_extended_value_type))))
 
-==================
-Complete Example from Spec
-==================
+========================
+Complete Network Example
+========================
 
 VERSION ""
 
@@ -902,19 +902,19 @@ NS_ :
 
 BS_:
 
-BU_: Engine Gateway
+BU_: Chassis Powertrain
 
-BO_ 100 EngineData: 8 Engine
- SG_ PetrolLevel : 24|8@1+ (1,0) [0|255] "l" Gateway
- SG_ EngPower : 48|16@1+ (0.01,0) [0|150] "kW" Gateway
- SG_ EngForce : 32|16@1+ (1,0) [0|0] "N" Gateway
- SG_ IdleRunning : 23|1@1+ (1,0) [0|0] "" Gateway
- SG_ EngTemp : 16|7@1+ (2,-50) [-50|150] "degC" Gateway
- SG_ EngSpeed : 0|16@1+ (1,0) [0|8000] "rpm" Gateway
+BO_ 256 VehicleStatus: 8 Chassis
+ SG_ WheelSpeed : 24|8@1+ (1,0) [0|255] "km/h" Powertrain
+ SG_ EnginePower : 48|16@1+ (0.01,0) [0|150] "kW" Powertrain
+ SG_ EngineForce : 32|16@1+ (1,0) [0|0] "N" Powertrain
+ SG_ EngineRunning : 23|1@1+ (1,0) [0|0] "" Powertrain
+ SG_ CoolantTemp : 16|7@1+ (2,-50) [-50|150] "degC" Powertrain
+ SG_ EngineSpeed : 0|16@1+ (1,0) [0|8000] "rpm" Powertrain
 
-CM_ "CAN communication matrix for power train electronics";
+CM_ "Bench wiring harness descriptor for parser tests";
 
-VAL_ 100 IdleRunning 0 "Running" 1 "Idle" ;
+VAL_ 256 EngineRunning 0 "Off" 1 "On" ;
 
 ---
 
