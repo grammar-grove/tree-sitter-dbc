@@ -1,0 +1,142 @@
+==================
+Signal Type Reference
+==================
+
+VERSION ""
+NS_ :
+BS_:
+BU_: N
+BO_ 1 M: 8 N
+SG_ S : 0|8@1+ (1,0) [0|1] "" N
+SGTYPE_ 1 S : MyType ;
+
+---
+
+(dbc_file
+  (version (char_string))
+  (new_symbols)
+  (bit_timing)
+  (nodes
+    (node_name (dbc_identifier)))
+  (messages
+    (message
+      (message_id (unsigned_integer))
+      (message_name (dbc_identifier))
+      (message_size (unsigned_integer))
+      (transmitter
+        (node_name (dbc_identifier)))
+      (signal
+        (signal_name (dbc_identifier))
+        (start_bit (unsigned_integer))
+        (signal_size (unsigned_integer))
+        (byte_order)
+        (value_type)
+        (factor (double))
+        (offset (double))
+        (minimum (double))
+        (maximum (double))
+        (unit (char_string))
+        (receiver
+          (node_name (dbc_identifier))))))
+  (signal_type_refs
+    (signal_type_ref
+      (message_id (unsigned_integer))
+      (signal_name (dbc_identifier))
+      (signal_type_name (dbc_identifier)))))
+
+==================
+Signal Type Definitions Followed Directly by References
+==================
+
+VERSION ""
+NS_ :
+BS_:
+BU_: N
+SGTYPE_ Speed : 8@1+ (1,0) [0|255] "km/h" 0, TableA;
+SGTYPE_ Temp : 8@1- (1,0) [-40|100] "C" 0, TableB;
+SGTYPE_ 10 SpeedA : Speed;
+SGTYPE_ 20 TempB : Temp;
+
+---
+
+(dbc_file
+  (version (char_string))
+  (new_symbols)
+  (bit_timing)
+  (nodes
+    (node_name (dbc_identifier)))
+  (signal_types
+    (signal_type
+      (signal_type_name (dbc_identifier))
+      (signal_size (unsigned_integer))
+      (byte_order)
+      (value_type)
+      (factor (double))
+      (offset (double))
+      (minimum (double))
+      (maximum (double))
+      (unit (char_string))
+      (default_value (double))
+      (value_table (dbc_identifier)))
+    (signal_type
+      (signal_type_name (dbc_identifier))
+      (signal_size (unsigned_integer))
+      (byte_order)
+      (value_type)
+      (factor (double))
+      (offset (double))
+      (minimum (double))
+      (maximum (double))
+      (unit (char_string))
+      (default_value (double))
+      (value_table (dbc_identifier))))
+  (signal_type_refs
+    (signal_type_ref
+      (message_id (unsigned_integer))
+      (signal_name (dbc_identifier))
+      (signal_type_name (dbc_identifier)))
+    (signal_type_ref
+      (message_id (unsigned_integer))
+      (signal_name (dbc_identifier))
+      (signal_type_name (dbc_identifier)))))
+
+==================
+Signal Type Reference between Values and a Group
+==================
+
+VERSION ""
+NS_ :
+BS_:
+BU_: N
+VAL_ 1 Ready 0 "Off" 1 "On";
+SGTYPE_ 1 Ready : Switch;
+SIG_GROUP_ 1 Inputs 1 : Ready;
+
+---
+
+(dbc_file
+  (version (char_string))
+  (new_symbols)
+  (bit_timing)
+  (nodes
+    (node_name (dbc_identifier)))
+  (value_descriptions
+    (value_descriptions_for_signal
+      (message_id (unsigned_integer))
+      (signal_name (dbc_identifier))
+      (value_description
+        (unsigned_integer)
+        (char_string))
+      (value_description
+        (unsigned_integer)
+        (char_string))))
+  (signal_type_refs
+    (signal_type_ref
+      (message_id (unsigned_integer))
+      (signal_name (dbc_identifier))
+      (signal_type_name (dbc_identifier))))
+  (signal_groups
+    (message_id (unsigned_integer))
+    (signal_group_name (dbc_identifier))
+    (repetitions (unsigned_integer))
+    (signal_name (dbc_identifier))))

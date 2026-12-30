@@ -401,6 +401,10 @@
           "named": true
         },
         {
+          "type": "signal_type_refs",
+          "named": true
+        },
+        {
           "type": "signal_types",
           "named": true
         },
@@ -1196,6 +1200,44 @@
       "types": [
         {
           "type": "dbc_identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "signal_type_ref",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "message_id",
+          "named": true
+        },
+        {
+          "type": "signal_name",
+          "named": true
+        },
+        {
+          "type": "signal_type_name",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "signal_type_refs",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "signal_type_ref",
           "named": true
         }
       ]
