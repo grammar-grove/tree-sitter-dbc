@@ -18,6 +18,10 @@ export default grammar({
     /\(\*[\s\S]*?\*\)/, // Comments in the spec format [cite: 66]
   ],
 
+  // After a definition, SGTYPE_ can start another definition or the first reference.
+  // The next token (a type name or a message ID) distinguishes the two.
+  conflicts: ($) => [[$.signal_types]],
+
   rules: {
     // Top-level structure
     /** Specification:
@@ -63,6 +67,7 @@ export default grammar({
         optional($.attribute_defaults),
         optional($.attribute_values),
         optional($.value_descriptions),
+        optional($.signal_type_refs),
         optional($.signal_groups),
         optional($.signal_extended_value_type_lists),
         optional($.extended_multiplexing),

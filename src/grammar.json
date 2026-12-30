@@ -158,6 +158,18 @@
           "members": [
             {
               "type": "SYMBOL",
+              "name": "signal_type_refs"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
               "name": "signal_groups"
             },
             {
@@ -1805,7 +1817,11 @@
       "value": "\\(\\*[\\s\\S]*?\\*\\)"
     }
   ],
-  "conflicts": [],
+  "conflicts": [
+    [
+      "signal_types"
+    ]
+  ],
   "precedences": [],
   "externals": [],
   "inline": [],
